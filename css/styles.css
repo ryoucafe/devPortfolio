@@ -1,0 +1,19 @@
+:root {
+    --bg: #0f0f13;
+    --text: #e8e6ef;
+    --muted: #8a8698;
+    --l0: #1a1a1f;
+    --l1: #3b2a4a;
+    --l2: #6b3f8f;
+    --l3: #a35ad6;
+    --l4: #e08cff;
+    --accent: #e08cff;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+}
