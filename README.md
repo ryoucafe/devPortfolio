@@ -29,11 +29,10 @@ uhh portfolio uggghhhujisdfkaskudfgujkls
 - [x] Recompute on resize (debounced)
 
 ### 6. Real data (no backend)
-- [ ] Open `https://github-contributions-api.jogruber.de/v4/ryoucafe?y=last` in browser, check JSON shape
-- [ ] `fetch()` it from JS, map each day's level (0–4) to `.l0`…`.l4`, show last `cols` weeks
-- [ ] Tooltip: `title="N contributions on YYYY-MM-DD"`
-- [ ] Fallback: empty `.l0` grid if fetch fails
-- [ ] Never put a GitHub token in frontend JS
+- [x] Open `https://github-contributions-api.jogruber.de/v4/ryoucafe?y=last` in browser, check JSON shape
+- [x] `fetch()` it from JS, map each day's level (0–4) to `.l0`…`.l4`, show last `cols` weeks
+- [x] Tooltip: `title="N contributions on YYYY-MM-DD"`
+- [x] Fallback: empty `.l0` grid if fetch fails
 
 ### 7. Mobile
 - [ ] 16px side gutter instead of 96px

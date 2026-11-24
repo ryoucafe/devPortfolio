@@ -46,7 +46,7 @@ async function loadDays() {
   try {
     const res = await fetch('https://github-contributions-api.jogruber.de/v4/ryoucafe?y=last');
     const data = await res.json();
-    days = data.contributions;
+    days = data.contributions || [];
   } catch (err) {
     // failed: days stays [], the grid shows empty squares
   }
