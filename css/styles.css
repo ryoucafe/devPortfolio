@@ -182,3 +182,13 @@ nav a, .brand {
   background: var(--l2);
   color: var(--text);
 }
+
+@keyframes parallax {
+    to {transform: translateY(50vh);}
+}
+
+#grid, #fade {
+    animation: parallax linear both;
+    animation-timeline: scroll();
+    animation-range: 0 100vh;
+}
