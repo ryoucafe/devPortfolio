@@ -10,6 +10,15 @@
     --accent: #e08cff;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {scroll-behavior: auto;}
+
+}
+
 body {
     background-color: var(--bg);
     color: var(--text);
@@ -202,4 +211,10 @@ nav a, .brand {
     animation: parallax linear both;
     animation-timeline: scroll();
     animation-range: 0 100vh;
+}
+
+section {
+    scroll-margin-top: 6rem;
+    position: relative;
+    z-index: 1;
 }
