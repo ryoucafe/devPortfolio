@@ -12,6 +12,7 @@
 
 html {
     scroll-behavior: smooth;
+    scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -31,7 +32,7 @@ body {
 header {
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 5;
     pointer-events: none;
     display: flex;
     justify-content: space-between;
