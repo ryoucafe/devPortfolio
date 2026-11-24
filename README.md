@@ -9,8 +9,8 @@ uhh portfolio uggghhhujisdfkaskudfgujkls
 - [x] Body background `#0f0f13`, text `#e8e6ef`, remove default margin
 
 ### 2. Nav + headline
-- [ ] Header: flex, `space-between`, 96px side padding, top 20px
-- [ ] "Cailloce": Instrument Serif 28px
+- [x] Header: flex, `space-between`, 96px side padding, top 20px
+- [x] "Cailloce": Instrument Serif 28px
 - [ ] Nav pill: 56px tall, padding 0 24px, gap 32px, radius 28px, `rgba(15,15,19,0.7)` + `backdrop-filter: blur()`
 - [ ] Nav links: Inter 500 16px, muted color, hover goes to text color
 - [ ] Headline: Instrument Serif ~96px (`clamp()`), line-height ~1, around y≈420
