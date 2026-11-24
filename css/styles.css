@@ -120,12 +120,24 @@ nav a, .brand {
     }
 }
 
+#motto {
+    animation: appear 1s ease both;
+}
+
 .cell {
     animation: appear 0.5s ease both;
+    transition: box-shadow 0.6s ease, filter 0.6s ease;
     animation-delay: var(--delay);
     background-color: var(--l0);
     border-radius: 8px;
 }
+
+.cell.glow {
+    box-shadow: 0 0 20px 2px var(--c);
+    filter: brightness(1.6) saturate(1.2);
+    z-index: 1;
+}
+
 
 #tooltip {
     position: fixed;
@@ -148,8 +160,8 @@ nav a, .brand {
     opacity: 1;
 }
 
-.l0 {background: var(--l0);}
-.l1 {background: var(--l1);}
-.l2 {background: var(--l2);}
-.l3 {background: var(--l3);}
-.l4 {background: var(--l4);}
+.l0 {--c: var(--l0); background: var(--c);}
+.l1 {--c: var(--l1); background: var(--c);}
+.l2 {--c: var(--l2); background: var(--c);}
+.l3 {--c: var(--l3); background: var(--c);}
+.l4 {--c: var(--l4); background: var(--c);}

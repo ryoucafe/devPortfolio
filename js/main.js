@@ -3,9 +3,10 @@ let days = [];
 const grid = document.getElementById('grid');
 const root = document.documentElement;
 
-const S = 56; // design square size
-const G = 20; // design gap
+const S = 56;
+const G = 20;
 const ROWS = 7;
+const delay = 1000; // ms
 
 const tooltip = document.getElementById('tooltip');
 
@@ -34,7 +35,7 @@ function buildGrid() {
       cell.className = 'cell l' + day.level;
       cell.dataset.count = day.count;
       cell.dataset.date = day.date;
-      cell.style.setProperty('--delay', Math.random() * 600 + 'ms')
+      cell.style.setProperty('--delay', Math.random() * delay + 'ms');
       grid.appendChild(cell);
     }
   } else {
@@ -42,7 +43,7 @@ function buildGrid() {
       const cell = document.createElement('div');
       cell.className = 'cell l0';
       grid.appendChild(cell);
-      cell.style.setProperty('--delay', Math.random() * 600 + 'ms')
+      cell.style.setProperty('--delay', Math.random() * delay + 'ms');
     }
 }
 }
@@ -53,7 +54,6 @@ async function loadDays() {
     const data = await res.json();
     days = data.contributions || [];
   } catch (err) {
-    // failed: days stays [], the grid shows empty squares
   }
   buildGrid();
 }
@@ -103,3 +103,15 @@ grid.addEventListener('mouseleave', () => {
   clearTimeout(tipTimer);
   tooltip.classList.remove('show');
 });
+
+function glowRandom() {
+  const active = grid.querySelectorAll('.cell:not(.l0)');
+  if (active.length === 0) return;
+  const cell = active[Math.floor(Math.random() * active.length)];
+  cell.classList.add('glow');
+  setTimeout(() => {
+    cell.classList.remove('glow');
+  }, 1200);
+}
+
+setInterval(glowRandom, 800);
