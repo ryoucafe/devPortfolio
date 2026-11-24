@@ -107,18 +107,8 @@ header, main {
     border-radius: 8px;
 }
 
-.l0 {
-    background: var(--l0);
-}
-.l1 {
-    background: var(--l1);
-}
-.l2 {
-    background: var(--l2);
-}
-.l3 {
-    background: var(--l3);
-}
-.l4 {
-    background: var(--l4);
-}
+.l0 {background: var(--l0);}
+.l1 {background: var(--l1);}
+.l2 {background: var(--l2);}
+.l3 {background: var(--l3);}
+.l4 {background: var(--l4);}
