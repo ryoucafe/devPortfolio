@@ -17,12 +17,12 @@ uhh portfolio uggghhhujisdfkaskudfgujkls
 - [x] *commits*: italic, accent `#e08cff`
 
 ### 3. Grid with fake data
-- [ ] `#grid`: CSS grid, 7 rows, `grid-auto-flow: column`, behind content (`position:absolute; z-index:0`)
-- [ ] JS loop makes squares with random levels 0–4 (`.l0`…`.l4`)
-- [ ] Squares 56×56, gap 20px, radius ~8px
+- [x] `#grid`: CSS grid, 7 rows, `grid-auto-flow: column`, behind content (`position:absolute; z-index:0`)
+- [x] JS loop makes squares with random levels 0–4 (`.l0`…`.l4`)
+- [x] Squares 56×56, gap 20px, radius ~8px
 
 ### 4. Fade
-- [ ] Gradient overlay over grid: transparent → `#0f0f13`
+- [x] Gradient overlay over grid: transparent → `#0f0f13`
 
 ### 5. Fit to screen
 - [ ] `cols = floor((width - gap) / (size + gap))`, stretch so edge gaps = inner gaps
