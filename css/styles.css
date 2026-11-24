@@ -20,6 +20,10 @@ body {
 }
 
 header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    pointer-events: none;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -96,7 +100,7 @@ h1 em {
 
 }
 
-header, main {
+main {
     position: relative;
     z-index: 1;
     pointer-events: none;
