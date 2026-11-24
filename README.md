@@ -13,8 +13,8 @@ uhh portfolio uggghhhujisdfkaskudfgujkls
 - [x] "Cailloce": Instrument Serif 28px
 - [x] Nav pill: 56px tall, padding 0 24px, gap 32px, radius 28px, `rgba(15,15,19,0.7)` + `backdrop-filter: blur()`
 - [x] Nav links: Inter 500 16px, muted color, hover goes to text color
-- [ ] Headline: Instrument Serif ~96px (`clamp()`), line-height ~1, around y≈420
-- [ ] *commits*: italic, accent `#e08cff`
+- [x] Headline: Instrument Serif ~96px (`clamp()`), line-height ~1, around y≈420
+- [x] *commits*: italic, accent `#e08cff`
 
 ### 3. Grid with fake data
 - [ ] `#grid`: CSS grid, 7 rows, `grid-auto-flow: column`, behind content (`position:absolute; z-index:0`)
