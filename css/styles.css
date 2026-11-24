@@ -34,4 +34,38 @@ header {
 
 h1 {
     font-family: "Instrument Serif", serif;
+    font-size: clamp(3rem, 5vw, 6rem);
+    line-height: 1;
+    font-weight: 400;
+    padding: 0 6rem;
+    margin-top: 20rem;
+}
+
+h1 span,
+h1 em {
+    display: block;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.2s ease-in-out, scale 0.2s ease;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 3.5rem;
+    padding: 0 1.5rem;
+    border-radius: 1.75rem;
+    background: #0F0F13B2;
+    backdrop-filter: blur(20px);
+}
+
+nav a:hover {
+    color: var(--text);
+    scale: 1.1;
 }

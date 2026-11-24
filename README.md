@@ -11,8 +11,8 @@ uhh portfolio uggghhhujisdfkaskudfgujkls
 ### 2. Nav + headline
 - [x] Header: flex, `space-between`, 96px side padding, top 20px
 - [x] "Cailloce": Instrument Serif 28px
-- [ ] Nav pill: 56px tall, padding 0 24px, gap 32px, radius 28px, `rgba(15,15,19,0.7)` + `backdrop-filter: blur()`
-- [ ] Nav links: Inter 500 16px, muted color, hover goes to text color
+- [x] Nav pill: 56px tall, padding 0 24px, gap 32px, radius 28px, `rgba(15,15,19,0.7)` + `backdrop-filter: blur()`
+- [x] Nav links: Inter 500 16px, muted color, hover goes to text color
 - [ ] Headline: Instrument Serif ~96px (`clamp()`), line-height ~1, around y≈420
 - [ ] *commits*: italic, accent `#e08cff`
 
@@ -28,17 +28,14 @@ uhh portfolio uggghhhujisdfkaskudfgujkls
 - [ ] `cols = floor((width - gap) / (size + gap))`, stretch so edge gaps = inner gaps
 - [ ] Recompute on resize (debounced)
 
-### 6. Backend
-- [ ] Move `test.py` in here
-- [ ] Add `GET /weeks.json` (reuse `get_weeks()`, keep cache)
-- [ ] Serve `index.html` + static files from FastAPI
-
-### 7. Real data
-- [ ] `fetch('/weeks.json')`, use real levels, show last `cols` weeks
+### 6. Real data (no backend)
+- [ ] Open `https://github-contributions-api.jogruber.de/v4/ryoucafe?y=last` in browser, check JSON shape
+- [ ] `fetch()` it from JS, map each day's level (0–4) to `.l0`…`.l4`, show last `cols` weeks
 - [ ] Tooltip: `title="N contributions on YYYY-MM-DD"`
-- [ ] Fallback: empty NONE grid if fetch fails
+- [ ] Fallback: empty `.l0` grid if fetch fails
+- [ ] Never put a GitHub token in frontend JS
 
-### 8. Mobile
+### 7. Mobile
 - [ ] 16px side gutter instead of 96px
 - [ ] Smaller squares on small screens
 - [ ] Collapse nav pill if needed
@@ -46,4 +43,5 @@ uhh portfolio uggghhhujisdfkaskudfgujkls
 ### Later
 - [ ] Projects / About / Contact sections (no design yet)
 - [ ] Maybe: squares fade in on load, glow on hover
-- [ ] Deploy on Chandeploy
+- [ ] Optional: GitHub Action (daily cron, token as repo secret) saves `weeks.json` to repo, so the site stops depending on the community API
+- [ ] Deploy as static site (GitHub Pages)
