@@ -72,6 +72,8 @@ nav a:hover {
     scale: 1.1;
 }
 
+
+
 h1 em {
     color: var(--accent);
 }
@@ -108,9 +110,42 @@ nav a, .brand {
     background: linear-gradient(to bottom, transparent, var(--bg));
     pointer-events: none;
 }
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
 .cell {
+    animation: appear 0.5s ease both;
+    animation-delay: var(--delay);
     background-color: var(--l0);
     border-radius: 8px;
+}
+
+#tooltip {
+    position: fixed;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    padding: 0.5rem 0.875rem;
+    border-radius: .75rem;
+    background: #0F0F13B2;
+    backdrop-filter: blur(20px);
+    border: 1px solid #FFFFFF14;
+    box-shadow: inset 0 1px 0 #FFFFFF0F;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+    transition: opacity 0.2s ease-in-out;
+}
+
+#tooltip.show {
+    opacity: 1;
 }
 
 .l0 {background: var(--l0);}

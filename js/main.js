@@ -7,6 +7,8 @@ const S = 56; // design square size
 const G = 20; // design gap
 const ROWS = 7;
 
+const tooltip = document.getElementById('tooltip');
+
 function buildGrid() {
   grid.innerHTML = '';
 
@@ -30,7 +32,9 @@ function buildGrid() {
     for (const day of shown) {
       const cell = document.createElement('div');
       cell.className = 'cell l' + day.level;
-      cell.title = `${day.count} contributions on ${day.date}`;
+      cell.dataset.count = day.count;
+      cell.dataset.date = day.date;
+      cell.style.setProperty('--delay', Math.random() * 600 + 'ms')
       grid.appendChild(cell);
     }
   } else {
@@ -38,6 +42,7 @@ function buildGrid() {
       const cell = document.createElement('div');
       cell.className = 'cell l0';
       grid.appendChild(cell);
+      cell.style.setProperty('--delay', Math.random() * 600 + 'ms')
     }
 }
 }
@@ -59,4 +64,42 @@ let timer;
 window.addEventListener('resize', () => {
   clearTimeout(timer);
   timer = setTimeout(buildGrid, 150);
+});
+
+let tipTimer;
+
+grid.addEventListener('mouseover', (e) => {
+  const cell = e.target.closest('.cell');
+  clearTimeout(tipTimer);                 // cancel any pending show
+  tooltip.classList.remove('show');       // hide while moving
+
+  if (!cell || !cell.dataset.date) return;
+
+  tipTimer = setTimeout(() => {
+    tooltip.textContent = `${cell.dataset.count} contributions on ${cell.dataset.date}`;
+
+    const r = cell.getBoundingClientRect();
+    const w = tooltip.offsetWidth;
+    const h = tooltip.offsetHeight;
+    const M = 8; // space between tooltip and square / screen edge
+
+    // centered above the square
+    let left = r.left + r.width / 2 - w / 2;
+    let top = r.top - h - M;
+
+    // no room above: put it below
+    if (top < M) top = r.bottom + M;
+
+    // keep inside the screen left/right
+    left = Math.max(M, Math.min(left, root.clientWidth - w - M));
+
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+    tooltip.classList.add('show');
+  }, 75);
+});
+
+grid.addEventListener('mouseleave', () => {
+  clearTimeout(tipTimer);
+  tooltip.classList.remove('show');
 });
