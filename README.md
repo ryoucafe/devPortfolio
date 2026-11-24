@@ -25,8 +25,8 @@ uhh portfolio uggghhhujisdfkaskudfgujkls
 - [x] Gradient overlay over grid: transparent → `#0f0f13`
 
 ### 5. Fit to screen
-- [ ] `cols = floor((width - gap) / (size + gap))`, stretch so edge gaps = inner gaps
-- [ ] Recompute on resize (debounced)
+- [x] `cols = floor((width - gap) / (size + gap))`, stretch so edge gaps = inner gaps
+- [x] Recompute on resize (debounced)
 
 ### 6. Real data (no backend)
 - [ ] Open `https://github-contributions-api.jogruber.de/v4/ryoucafe?y=last` in browser, check JSON shape
