@@ -16,6 +16,7 @@ body {
     font-family: 'Inter', sans-serif;
     margin: 0;
     padding: 0;
+    user-select: none;
 }
 
 header {
@@ -60,8 +61,8 @@ nav {
     gap: 2rem;
     height: 3.5rem;
     padding: 0 1.5rem;
-    border-radius: 1.75rem;
-    background: #0F0F13B2;
+    border-radius: 1.5rem;
+    background: #0F0F13AF;
     backdrop-filter: blur(20px);
     border: 1px solid #FFFFFF14;
     box-shadow: inset 0 1px 0 #FFFFFF0F;
@@ -130,6 +131,7 @@ nav a, .brand {
     animation-delay: var(--delay);
     background-color: var(--l0);
     border-radius: 8px;
+    cursor: crosshair;
 }
 
 .cell.glow {
@@ -146,7 +148,7 @@ nav a, .brand {
     white-space: nowrap;
     padding: 0.5rem 0.875rem;
     border-radius: .75rem;
-    background: #0F0F13B2;
+    background: #0F0F135F;
     backdrop-filter: blur(20px);
     border: 1px solid #FFFFFF14;
     box-shadow: inset 0 1px 0 #FFFFFF0F;
@@ -165,3 +167,9 @@ nav a, .brand {
 .l2 {--c: var(--l2); background: var(--c);}
 .l3 {--c: var(--l3); background: var(--c);}
 .l4 {--c: var(--l4); background: var(--c);}
+
+
+::selection {
+  background: var(--l2);
+  color: var(--text);
+}
