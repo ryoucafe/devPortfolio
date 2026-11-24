@@ -21,11 +21,9 @@ function buildGrid() {
   const size = S * scale;
   const gap = G * scale;
 
-  // on :root so #fade can use them too
   root.style.setProperty('--size', size + 'px');
   root.style.setProperty('--gap', gap + 'px');
 
-  // PASTE HERE: from `if (days.length > 0) {` down to `} else {`
   if (days.length > 0) {
     const weeks = Math.ceil(days.length / 7);
     const start = Math.max(0, weeks - cols) * 7;
@@ -114,4 +112,4 @@ function glowRandom() {
   }, 1200);
 }
 
-setInterval(glowRandom, 800);
+setInterval(glowRandom, 200);
