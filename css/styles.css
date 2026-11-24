@@ -48,8 +48,19 @@ h1 {
 
 h1 span,
 h1 em {
+    pointer-events: auto;
     display: block;
+    transform-origin: left;
+    width: fit-content;
+    transition: scale 0.1s ease-out, text-shadow 0.1s ease-out;
+
 }
+
+h1 em:hover {
+    scale: 1.2;
+    text-shadow: 0 0 20px var(--accent);
+}
+
 
 nav a {
     color: var(--muted);
