@@ -34,6 +34,11 @@ uhh portfolio uggghhhujisdfkaskudfgujkls
 - [x] Tooltip: `title="N contributions on YYYY-MM-DD"`
 - [x] Fallback: empty `.l0` grid if fetch fails
 
+### 6b. Animations
+- [x] squares fade in on load, glow on hover
+- [x] random delay for each square (0–1000ms)
+- [ ] parallax effect on scroll
+
 ### 7. Mobile
 - [ ] 16px side gutter instead of 96px
 - [ ] Smaller squares on small screens
@@ -41,6 +46,3 @@ uhh portfolio uggghhhujisdfkaskudfgujkls
 
 ### Later
 - [ ] Projects / About / Contact sections (no design yet)
-- [ ] Maybe: squares fade in on load, glow on hover
-- [ ] Optional: GitHub Action (daily cron, token as repo secret) saves `weeks.json` to repo, so the site stops depending on the community API
-- [ ] Deploy as static site (GitHub Pages)

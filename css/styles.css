@@ -73,6 +73,10 @@ nav a:hover {
     scale: 1.1;
 }
 
+.brand, nav {
+    animation: appear 1s ease both;
+    animation-delay: 0.5s;
+}
 
 
 h1 em {
@@ -124,6 +128,7 @@ nav a, .brand {
 #motto {
     animation: appear 1s ease both;
 }
+
 
 .cell {
     animation: appear 0.5s ease both;
