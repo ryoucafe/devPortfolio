@@ -219,3 +219,12 @@ section {
     position: relative;
     z-index: 1;
 }
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -2rem 0;
+    background: linear-gradient(to bottom, var(--bg), transparent);
+    z-index: -1;
+    pointer-events: none;
+}
