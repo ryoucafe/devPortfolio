@@ -1,11 +1,11 @@
 let days = [];
-
 const grid = document.getElementById('grid');
 const root = document.documentElement;
 
 const S = 56;
 const G = 20;
 const ROWS = 7;
+const USER = 'ryoucafe';
 const delay = 1000; // ms
 
 const tooltip = document.getElementById('tooltip');
@@ -48,7 +48,7 @@ function buildGrid() {
 
 async function loadDays() {
   try {
-    const res = await fetch('https://github-contributions-api.jogruber.de/v4/ryoucafe?y=last');
+    const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`);
     const data = await res.json();
     days = data.contributions || [];
   } catch (err) {
