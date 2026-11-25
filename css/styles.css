@@ -29,6 +29,11 @@ body {
     user-select: none;
 }
 
+::selection {
+  background: var(--l2);
+  color: var(--text);
+}
+
 header {
     position: sticky;
     top: 0;
@@ -40,11 +45,61 @@ header {
     padding: 1.25rem 6rem;
 }
 
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -2rem 0;
+    background: linear-gradient(to bottom, var(--bg), transparent);
+    z-index: -1;
+    pointer-events: none;
+}
+
 .brand {
     font-family: "Instrument Serif", serif;
     font-size: 1.75rem;
     color: var(--text);
     text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 3.5rem;
+    padding: 0 1.5rem;
+    border-radius: 1.5rem;
+    background: #0F0F13AF;
+    backdrop-filter: blur(20px);
+    border: 1px solid #FFFFFF14;
+    box-shadow: inset 0 1px 0 #FFFFFF0F;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.2s ease-in-out, scale 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--text);
+    scale: 1.1;
+}
+
+nav a, .brand {
+    pointer-events: auto;
+}
+
+.brand, nav {
+    animation: appear 1s ease both;
+    animation-delay: 0.5s;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
 }
 
 h1 {
@@ -63,7 +118,10 @@ h1 em {
     transform-origin: left;
     width: fit-content;
     transition: scale 0.1s ease-out, text-shadow 0.1s ease-out;
+}
 
+h1 em {
+    color: var(--accent);
 }
 
 h1 em:hover {
@@ -71,42 +129,10 @@ h1 em:hover {
     text-shadow: 0 0 20px var(--accent);
 }
 
-
-nav a {
-    color: var(--muted);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 1rem;
-    transition: color 0.2s ease-in-out, scale 0.2s ease;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    height: 3.5rem;
-    padding: 0 1.5rem;
-    border-radius: 1.5rem;
-    background: #0F0F13AF;
-    backdrop-filter: blur(20px);
-    border: 1px solid #FFFFFF14;
-    box-shadow: inset 0 1px 0 #FFFFFF0F;
-}
-
-nav a:hover {
-    color: var(--text);
-    scale: 1.1;
-}
-
-.brand, nav {
+#motto {
     animation: appear 1s ease both;
-    animation-delay: 0.5s;
 }
 
-
-h1 em {
-    color: var(--accent);
-}
 #grid {
     position: absolute;
     display: grid;
@@ -118,17 +144,6 @@ h1 em {
     top: 0;
     left: 0;
     z-index: 0;
-
-}
-
-main {
-    position: relative;
-    z-index: 1;
-    pointer-events: none;
-}
-
-nav a, .brand {
-    pointer-events: auto;
 }
 
 #fade {
@@ -141,19 +156,11 @@ nav a, .brand {
     pointer-events: none;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+#grid, #fade {
+    animation: parallax linear both;
+    animation-timeline: scroll();
+    animation-range: 0 100vh;
 }
-
-#motto {
-    animation: appear 1s ease both;
-}
-
 
 .cell {
     animation: appear 0.5s ease both;
@@ -170,6 +177,11 @@ nav a, .brand {
     z-index: 1;
 }
 
+.l0 {--c: var(--l0); background: var(--c);}
+.l1 {--c: var(--l1); background: var(--c);}
+.l2 {--c: var(--l2); background: var(--c);}
+.l3 {--c: var(--l3); background: var(--c);}
+.l4 {--c: var(--l4); background: var(--c);}
 
 #tooltip {
     position: fixed;
@@ -192,39 +204,21 @@ nav a, .brand {
     opacity: 1;
 }
 
-.l0 {--c: var(--l0); background: var(--c);}
-.l1 {--c: var(--l1); background: var(--c);}
-.l2 {--c: var(--l2); background: var(--c);}
-.l3 {--c: var(--l3); background: var(--c);}
-.l4 {--c: var(--l4); background: var(--c);}
-
-
-::selection {
-  background: var(--l2);
-  color: var(--text);
-}
-
-@keyframes parallax {
-    to {transform: translateY(50vh);}
-}
-
-#grid, #fade {
-    animation: parallax linear both;
-    animation-timeline: scroll();
-    animation-range: 0 100vh;
-}
-
 section {
     scroll-margin-top: 6rem;
     position: relative;
     z-index: 1;
 }
 
-header::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 -2rem 0;
-    background: linear-gradient(to bottom, var(--bg), transparent);
-    z-index: -1;
-    pointer-events: none;
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes parallax {
+    to {transform: translateY(50vh);}
 }
