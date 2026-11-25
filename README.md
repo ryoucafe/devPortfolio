@@ -37,7 +37,7 @@ uhh portfolio uggghhhujisdfkaskudfgujkls
 ### 6b. Animations
 - [x] squares fade in on load, glow on hover
 - [x] random delay for each square (0–1000ms)
-- [ ] parallax effect on scroll
+- [x] parallax effect on scroll
 
 ### 7. Mobile
 - [ ] 16px side gutter instead of 96px
