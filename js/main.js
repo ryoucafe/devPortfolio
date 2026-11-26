@@ -7,6 +7,7 @@ const G = 20;
 const ROWS = 7;
 const USER = 'ryoucafe';
 const delay = 1000; // ms
+const card = document.getElementById('card');
 
 const tooltip = document.getElementById('tooltip');
 
@@ -45,6 +46,8 @@ function buildGrid() {
     }
 }
 }
+
+;
 
 async function loadDays() {
   try {
@@ -102,6 +105,19 @@ grid.addEventListener('mouseover', (e) => {
     tooltip.classList.add('show');
   }, 75);
 });
+
+grid.addEventListener('click', (e) => {
+  const cell = e.target.closest('.cell');
+  if (!cell || !cell.dataset.date) return;
+
+  card.textContent = `
+    <p>${cell.dataset.date}</p>
+    <p>${cell.dataset.count} contributions</p>
+    <p>${cell.dataset.repo}</p>
+  `;
+  card.classList.add('open');
+});
+
 
 grid.addEventListener('mouseleave', () => {
   clearTimeout(tipTimer);

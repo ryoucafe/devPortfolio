@@ -243,6 +243,30 @@ h1 em:hover {
     opacity: 1;
 }
 
+#card {
+    position: fixed;
+    font-family: "Monaspace Argon", monospace;
+    padding: 1.5rem;
+    font-size: 0.75rem;
+    inset: 0;
+    margin: auto;
+    width: min(16rem, 90vw);
+    height: min(16rem, 90vw);
+    border-radius: .75rem;
+    background: #0e0f145f;
+    backdrop-filter: blur(20px);
+    border: 1px solid #FFFFFF14;
+    box-shadow: inset 0 1px 0 #FFFFFF0F;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none
+}
+
+#card.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
 section {
     scroll-margin-top: 6rem;
     position: relative;
