@@ -51,6 +51,12 @@ async function loadDays() {
     const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`);
     const data = await res.json();
     days = data.contributions || [];
+
+    const total = data.total && data.total.lastYear;
+    if (total !== undefined) {
+      document.getElementById('stats').textContent =
+        `Last 52 weeks · ${total.toLocaleString('en-US')} contributions`;
+    }
   } catch (err) {
   }
   buildGrid();

@@ -1,13 +1,28 @@
+@font-face {
+    font-family: "Monaspace Argon";
+    src: url("../fonts/MonaspaceArgon-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Monaspace Argon";
+    src: url("../fonts/MonaspaceArgon-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+}
+
 :root {
-    --bg: #0f0f13;
-    --text: #e8e6ef;
-    --muted: #8a8698;
-    --l0: #1a1a1f;
-    --l1: #3b2a4a;
-    --l2: #6b3f8f;
-    --l3: #a35ad6;
-    --l4: #e08cff;
-    --accent: #e08cff;
+    --accent: #578ed2;
+    --bg: #0e0f14;
+    --text: #e5eaf2;
+    --muted: #738095;
+    --l0: #1b1e25;
+    --l1: #273244;
+    --l2: #364d6d;
+    --l3: #466c9d;
+    --l4: #578ed2;
+    --gutter: 6rem;
 }
 
 html {
@@ -23,7 +38,8 @@ html {
 body {
     background-color: var(--bg);
     color: var(--text);
-    font-family: 'Inter', sans-serif;
+    font-family: "Monaspace Argon", monospace;
+    font-feature-settings: "calt" 1;
     margin: 0;
     padding: 0;
     user-select: none;
@@ -42,7 +58,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.25rem 6rem;
+    padding: 1.25rem var(--gutter);
 }
 
 header::before {
@@ -64,11 +80,11 @@ header::before {
 nav {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.5rem;
     height: 3.5rem;
     padding: 0 1.5rem;
     border-radius: 1.5rem;
-    background: #0F0F13AF;
+    background: #0e0f14af;
     backdrop-filter: blur(20px);
     border: 1px solid #FFFFFF14;
     box-shadow: inset 0 1px 0 #FFFFFF0F;
@@ -78,12 +94,22 @@ nav a {
     color: var(--muted);
     text-decoration: none;
     font-weight: 500;
-    font-size: 1rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+nav a, .brand {
+    pointer-events: auto;
     transition: color 0.2s ease-in-out, scale 0.2s ease;
 }
 
 nav a:hover {
     color: var(--text);
+    scale: 1.1;
+}
+
+.brand:hover {
+    color: var(--accent);
     scale: 1.1;
 }
 
@@ -107,7 +133,7 @@ h1 {
     font-size: clamp(3rem, 5vw, 6rem);
     line-height: 1;
     font-weight: 400;
-    padding: 0 6rem;
+    padding: 0 var(--gutter);
     margin-top: 20rem;
 }
 
@@ -122,6 +148,9 @@ h1 em {
 
 h1 em {
     color: var(--accent);
+    font-family: "Monaspace Argon", monospace;
+    font-size: 0.72em;
+    font-style: normal;
 }
 
 h1 em:hover {
@@ -131,6 +160,16 @@ h1 em:hover {
 
 #motto {
     animation: appear 1s ease both;
+}
+
+.label {
+    padding: 0 var(--gutter);
+    margin: 1.5rem 0 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
 }
 
 #grid {
@@ -185,12 +224,12 @@ h1 em:hover {
 
 #tooltip {
     position: fixed;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.875rem;
+    font-family: "Monaspace Argon", monospace;
+    font-size: 0.75rem;
     white-space: nowrap;
     padding: 0.5rem 0.875rem;
     border-radius: .75rem;
-    background: #0F0F135F;
+    background: #0e0f145f;
     backdrop-filter: blur(20px);
     border: 1px solid #FFFFFF14;
     box-shadow: inset 0 1px 0 #FFFFFF0F;
@@ -221,4 +260,9 @@ section {
 
 @keyframes parallax {
     to {transform: translateY(50vh);}
+}
+
+@media (max-width: 730px) {
+    :root {--gutter: 1rem;}
+    h1 {margin-top: 8rem;}
 }
