@@ -108,15 +108,37 @@ grid.addEventListener('mouseover', (e) => {
 
 grid.addEventListener('click', (e) => {
   const cell = e.target.closest('.cell');
-  if (!cell || !cell.dataset.date) return;
+  if (!cell || !cell.dataset.date || cell.dataset.count === '0') return;
+  e.stopPropagation();
 
-  card.textContent = `
-    <p>${cell.dataset.date}</p>
-    <p>${cell.dataset.count} contributions</p>
-    <p>${cell.dataset.repo}</p>
-  `;
+
+  card.innerHTML = '';
+  addLine(cell.dataset.date);
+  addLine(`${cell.dataset.count} contributions`);
+
   card.classList.add('open');
+  tooltip.classList.remove('show');
 });
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeCard();
+});
+
+document.addEventListener('click', (e) => {
+  if (!card.contains(e.target)) closeCard();
+});
+
+
+function addLine(text) {
+  const p = document.createElement('p');
+  p.textContent = text;
+  card.appendChild(p);
+}
+
+function closeCard() {
+  card.classList.remove('open')
+}
+
 
 
 grid.addEventListener('mouseleave', () => {
